@@ -1,0 +1,12 @@
+name: Peer Lookup
+on: workflow_dispatch
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.19'
+      - run: go mod tidy && go build -o peer_lookup .
+      - run: ./peer_lookup
